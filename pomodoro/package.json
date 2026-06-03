@@ -1,0 +1,18 @@
+{
+  "name": "pomodoro",
+  "version": "1.0.0",
+  "description": "A beautiful desktop Pomodoro timer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.3.2"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  }
+}

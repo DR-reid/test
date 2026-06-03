@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Title Bar -->
+  <div id="title-bar">
+    <div class="title-drag">
+      <span class="title-text">🍅 Pomodoro</span>
+    </div>
+    <div class="title-actions">
+      <button id="btn-stats" class="title-btn" title="统计">📊</button>
+      <button id="btn-settings" class="title-btn" title="设置">⚙</button>
+      <button id="btn-minimize" class="title-btn" title="最小化">─</button>
+      <button id="btn-close" class="title-btn btn-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Timer Section -->
+  <div class="timer-container">
+    <svg id="progress-ring" viewBox="0 0 200 200">
+      <circle class="ring-bg" cx="100" cy="100" r="85" />
+      <circle id="ring-progress" class="ring-progress" cx="100" cy="100" r="85" />
+    </svg>
+    <div class="timer-display">
+      <span id="timer-minutes">25</span>:<span id="timer-seconds">00</span>
+    </div>
+    <div id="timer-status" class="timer-status">准备开始</div>
+    <div id="session-count" class="session-count">🍅 0</div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button id="btn-start" class="btn btn-primary">
+      <span class="btn-icon">▶</span> 开始
+    </button>
+    <button id="btn-pause" class="btn btn-outline hidden">
+      <span class="btn-icon">⏸</span> 暂停
+    </button>
+    <button id="btn-reset" class="btn btn-ghost" title="重置">
+      <span class="btn-icon">↺</span>
+    </button>
+  </div>
+
+  <!-- Task Section -->
+  <div class="task-section">
+    <div class="section-header">
+      <span class="section-title">📋 任务列表</span>
+      <span id="active-task-label" class="active-task-label hidden">
+        当前：<span id="active-task-name"></span>
+      </span>
+    </div>
+    <ul id="task-list" class="task-list"></ul>
+    <div class="add-task">
+      <input type="text" id="task-input" placeholder="+ 添加任务..." autocomplete="off" />
+      <button id="btn-add-task" class="btn-add">+</button>
+    </div>
+  </div>
+
+  <!-- Stats Panel (hidden by default) -->
+  <div id="stats-panel" class="panel hidden">
+    <div class="panel-header">
+      <span class="panel-title">📊 统计</span>
+      <button id="btn-stats-close" class="title-btn">✕</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-today">0</div>
+        <div class="stat-label">今日番茄</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-week">0</div>
+        <div class="stat-label">本周番茄</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">总计番茄</div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">最近 7 天</div>
+      <div id="chart-bars" class="chart-bars"></div>
+    </div>
+  </div>
+
+  <!-- Settings Panel (hidden by default) -->
+  <div id="settings-panel" class="panel hidden">
+    <div class="panel-header">
+      <span class="panel-title">⚙ 设置</span>
+      <button id="btn-settings-close" class="title-btn">✕</button>
+    </div>
+    <div class="settings-form">
+      <div class="setting-item">
+        <label>工作时长（分钟）</label>
+        <input type="number" id="setting-work" min="1" max="120" value="25" />
+      </div>
+      <div class="setting-item">
+        <label>短休息时长（分钟）</label>
+        <input type="number" id="setting-short-break" min="1" max="30" value="5" />
+      </div>
+      <div class="setting-item">
+        <label>长休息时长（分钟）</label>
+        <input type="number" id="setting-long-break" min="1" max="60" value="15" />
+      </div>
+      <div class="setting-item">
+        <label>长休息间隔（番茄数）</label>
+        <input type="number" id="setting-interval" min="1" max="10" value="4" />
+      </div>
+      <div class="setting-item toggle-item">
+        <label>窗口置顶</label>
+        <label class="toggle">
+          <input type="checkbox" id="setting-ontop" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="setting-item toggle-item">
+        <label>音效提醒</label>
+        <label class="toggle">
+          <input type="checkbox" id="setting-sound" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <button id="btn-save-settings" class="btn btn-primary btn-full">保存设置</button>
+    </div>
+  </div>
+
+  <script src="timer.js"></script>
+  <script src="tasks.js"></script>
+  <script src="stats.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
